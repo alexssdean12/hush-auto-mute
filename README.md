@@ -34,3 +34,6 @@ Needs Firefox 140 or newer, on desktop. Firefox for Android doesn't support muti
 - `background.js`: muting logic
 - `popup.html` / `popup.js`: the toolbar popup
 - `icon.svg`: toolbar icon
+
+## License
+MIT. See [LICENSE](LICENSE).
