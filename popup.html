@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; --accent: #0a84ff; --muted: #8f8f9d; }
+    body { font: 13px/1.4 system-ui, sans-serif; margin: 0; width: 280px; padding: 12px; }
+    h1 { font-size: 14px; margin: 0 0 2px; }
+    .site { color: var(--muted); word-break: break-all; margin-bottom: 10px; }
+    .status { font-weight: 600; margin-bottom: 10px; }
+    .status.on { color: #2ac3a2; }
+    .status.off { color: #ff6a75; }
+    button.main {
+      display: block; width: 100%; padding: 8px; margin-bottom: 6px;
+      border: 1px solid var(--muted); border-radius: 6px; background: transparent;
+      color: inherit; font: inherit; cursor: pointer; text-align: left;
+    }
+    button.main:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    label.switch { display: flex; align-items: center; gap: 8px; margin: 10px 0; cursor: pointer; }
+    hr { border: none; border-top: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); margin: 10px 0; }
+    h2 { font-size: 12px; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    ul { list-style: none; padding: 0; margin: 0; max-height: 160px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+    li button { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 14px; }
+    li button:hover { color: #ff6a75; }
+    .empty { color: var(--muted); font-style: italic; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Hush</h1>
+  <div class="site" id="site"></div>
+  <div class="status" id="status"></div>
+
+  <button class="main primary" id="tabBtn"></button>
+  <button class="main" id="siteBtn"></button>
+
+  <label class="switch">
+    <input type="checkbox" id="enabled"> Auto-mute new tabs
+  </label>
+
+  <hr>
+  <h2>Always allowed</h2>
+  <ul id="list"></ul>
+  <div class="hint">Tip: clicking a tab's speaker icon also allows that tab. Shortcut: Alt+Shift+M.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
